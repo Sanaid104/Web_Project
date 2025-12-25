@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath - Professional Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header" id="mainHeader" style="display: none;">
+            <div class="logo">🚀 CareerPath</div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span>👤 <span id="userName"></span></span>
+                </div>
+                <div class="streak-display">
+                    <span>🔥 Streak: <span id="streakCount">0</span> days</span>
+                </div>
+                <button class="btn btn-secondary" onclick="logout()" style="padding: 8px 16px; font-size: 14px;">Logout</button>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <h1>Welcome to CareerPath</h1>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 18px; color: #718096;">Your professional career development platform</p>
+                <div class="login-box">
+                    <h2 id="loginTitle">Sign in to CareerPath</h2>
+                    <p style="text-align: center; margin-bottom: 30px; color: #718096;">Enter your credentials to continue</p>
+                    
+                    <!-- Toggle between Login and Signup -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0;">
+                        <button id="loginTab" class="tab-button active" onclick="switchTab('login')" style="flex: 1; padding: 12px; background: none; border: none; border-bottom: 3px solid #667eea; color: #667eea; font-weight: 600; cursor: pointer; font-size: 15px;">Login</button>
+                        <button id="signupTab" class="tab-button" onclick="switchTab('signup')" style="flex: 1; padding: 12px; background: none; border: none; border-bottom: 3px solid transparent; color: #718096; font-weight: 600; cursor: pointer; font-size: 15px;">Sign Up</button>
+                    </div>
+                    
+                    <!-- Login/Signup Form -->
+                    <div id="authForm">
+                        <input type="text" class="login-input" id="usernameInput" placeholder="Username" required>
+                        <input type="text" class="login-input" id="nameInput" placeholder="Full Name" required style="display: none;">
+                        <input type="email" class="login-input" id="emailInput" placeholder="Email" required style="display: none;">
+                        <input type="password" class="login-input" id="passwordInput" placeholder="Password" required>
+                        <input type="password" class="login-input" id="confirmPasswordInput" placeholder="Confirm Password" required style="display: none;">
+                        <button class="btn" onclick="handleAuth()" style="width: 100%; margin-top: 15px;" id="authButton">Login →</button>
+                    </div>
+                    
+                    <!-- Google Sign-In Button -->
+                    <div id="googleSignInButton" style="display: flex; justify-content: center; margin: 20px 0;"></div>
+                    
+                    <!-- Error Message -->
+                    <div id="errorMessage" style="display: none; margin-top: 15px; padding: 12px; background: #fed7d7; border: 1px solid #fc8181; border-radius: 8px; color: #c53030; font-size: 14px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Selection Page -->
+        <div id="careerSelection" class="page">
+            <h1>Choose Your Career Path</h1>
+            <p style="color: #718096; font-size: 16px;">Select a field to start your professional learning journey</p>
+            <div class="career-grid">
+                <div class="career-card" onclick="selectCareer('web-development')">
+                    <h3>🌐 Web Development</h3>
+                    <p>HTML, CSS, JavaScript, React, Node.js</p>
+                </div>
+                <div class="career-card" onclick="selectCareer('data-science')">
+                    <h3>📊 Data Science</h3>
+                    <p>Python, Machine Learning, Data Analysis</p>
+                </div>
+                <div class="career-card" onclick="selectCareer('mobile-development')">
+                    <h3>📱 Mobile Development</h3>
+                    <p>React Native, Flutter, iOS, Android</p>
+                </div>
+                <div class="career-card" onclick="selectCareer('cybersecurity')">
+                    <h3>🔒 Cybersecurity</h3>
+                    <p>Ethical Hacking, Network Security</p>
+                </div>
+                <div class="career-card" onclick="selectCareer('cloud-computing')">
+                    <h3>☁️ Cloud Computing</h3>
+                    <p>AWS, Azure, GCP, DevOps</p>
+                </div>
+                <div class="career-card" onclick="selectCareer('ai-ml')">
+                    <h3>🤖 AI & Machine Learning</h3>
+                    <p>Deep Learning, Neural Networks, TensorFlow</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Page -->
+        <div id="roadmapPage" class="page">
+            <button class="btn back-btn" onclick="showPage('careerSelection')">← Back</button>
+            <h1 id="roadmapTitle">Career Roadmap</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%">0%</div>
+            </div>
+            <div id="roadmapContent"></div>
+            <button class="btn" onclick="startLearning()" style="margin-top: 20px;">Continue Learning →</button>
+        </div>
+
+        <!-- Learning Page -->
+        <div id="learningPage" class="page">
+            <button class="btn back-btn" onclick="showPage('roadmapPage')">← Back to Roadmap</button>
+            <h1 id="learningTitle">Learning Resources</h1>
+            <div id="currentTopic" style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h2>Current Topic: <span id="topicName">Select a topic from roadmap</span></h2>
+            </div>
+            
+            <div class="learning-options">
+                <div class="option-card">
+                    <h3>📺 Video Learning (Free)</h3>
+                    <ul class="video-list" id="youtubeVideos"></ul>
+                </div>
+                <div class="option-card">
+                    <h3>💼 Paid Courses</h3>
+                    <ul class="course-list" id="paidCourses"></ul>
+                </div>
+                <div class="option-card">
+                    <h3>📚 Documentation</h3>
+                    <div id="docsLinks"></div>
+                </div>
+            </div>
+
+            <div class="notes-section">
+                <h2>📝 Take Notes</h2>
+                <textarea class="notes-textarea" id="notesText" placeholder="Write your notes here..."></textarea>
+                <button class="btn" onclick="saveNotes()">Save Notes</button>
+            </div>
+
+            <div class="chatgpt-support">
+                <h2>💬 ChatGPT Support</h2>
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about this topic...">
+                <button class="btn" onclick="askChatGPT()">Ask ChatGPT</button>
+                <div id="chatResponse" style="margin-top: 15px; padding: 15px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; display: none;"></div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button class="btn btn-success" onclick="completeTopic()">✅ Mark Topic as Complete</button>
+                <button class="btn" onclick="takeQuiz()" style="margin-left: 10px;">📝 Take Quiz</button>
+                <button class="btn" onclick="showPage('projectsPage')" style="margin-left: 10px;">💾 My Projects</button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="page">
+            <button class="btn back-btn" onclick="showPage('learningPage')">← Back to Learning</button>
+            <h1>📝 Quiz: <span id="quizTopicName"></span></h1>
+            <div id="quizContent"></div>
+            <div id="quizResults" style="display: none; margin-top: 20px; padding: 20px; background: #f0fff4; border: 1px solid #c6f6d5; border-radius: 10px;">
+                <h2>Quiz Results</h2>
+                <p id="quizScore"></p>
+                <button class="btn" onclick="showPage('learningPage')">Continue Learning</button>
+            </div>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="projectsPage" class="page">
+            <button class="btn back-btn" onclick="showPage('learningPage')">← Back</button>
+            <h1>💾 My Projects</h1>
+            <div class="project-section">
+                <h2>Store Your Projects</h2>
+                <input type="text" class="project-input" id="projectName" placeholder="Project Name">
+                <input type="text" class="project-input" id="projectLink" placeholder="Project Link (GitHub, Drive, etc.)">
+                <textarea class="notes-textarea" id="projectDescription" placeholder="Project Description"></textarea>
+                <button class="btn" onclick="saveProject()">Save Project</button>
+            </div>
+            <div id="projectsList" style="margin-top: 20px;"></div>
+            <div style="margin-top: 30px;">
+                <h2>Share Your Projects</h2>
+                <div class="job-hunting">
+                    <div class="job-card" onclick="window.open('https://github.com', '_blank')">
+                        <h3>🐙 GitHub</h3>
+                        <p>Share your code</p>
+                    </div>
+                    <div class="job-card" onclick="window.open('https://linkedin.com', '_blank')">
+                        <h3>💼 LinkedIn</h3>
+                        <p>Post your projects</p>
+                    </div>
+                    <div class="job-card" onclick="window.open('https://drive.google.com', '_blank')">
+                        <h3>📁 Google Drive</h3>
+                        <p>Store files</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Hunting Page -->
+        <div id="jobHuntingPage" class="page">
+            <button class="btn back-btn" onclick="showPage('roadmapPage')">← Back</button>
+            <h1>💼 Job Hunting</h1>
+            <p style="margin-bottom: 20px;">Congratulations! You've completed your skill. Now find opportunities:</p>
+            <div class="job-hunting">
+                <div class="job-card" onclick="window.open('https://www.linkedin.com/jobs/', '_blank')">
+                    <h3>💼 LinkedIn Jobs</h3>
+                    <p>Find professional opportunities</p>
+                </div>
+                <div class="job-card" onclick="window.open('https://www.upwork.com/', '_blank')">
+                    <h3>🌐 Upwork</h3>
+                    <p>Freelance projects</p>
+                </div>
+                <div class="job-card" onclick="window.open('https://www.fiverr.com/', '_blank')">
+                    <h3>🎯 Fiverr</h3>
+                    <p>Start your gig</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; background: #fffbf0; border: 1px solid #f6e05e; padding: 25px; border-radius: 10px;">
+                <h2>📝 Tips for Job Hunting</h2>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li>Update your LinkedIn profile with your new skills</li>
+                    <li>Create a portfolio showcasing your projects</li>
+                    <li>Write a compelling resume highlighting your achievements</li>
+                    <li>Start with small projects on Upwork/Fiverr to build reputation</li>
+                    <li>Network with professionals in your field</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
